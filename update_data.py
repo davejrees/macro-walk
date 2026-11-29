@@ -13,14 +13,22 @@ TICKERS = {
 
     # Tab 2: Rates, FX & Inflation
     "gbpusd": "GBPUSD=X",     # GBP / USD
-    "uk10y": "^TMBMKGB-10Y",  # UK 10-Year Gilt Yield
+    "uk10y": "IGLT.L",        # UK Gilts ETF (Proxy for UK 10Y Gilt price/yield conditions)
     "us10y": "^TNX",          # US 10-Year Treasury Yield
     "gold": "GC=F",           # Gold Futures ($/oz)
 
     # Tab 3: Liquidity & Risk
     "ndx": "^NDX",            # NASDAQ-100 (Mag 7 & tech liquidity)
     "hyg": "HYG",             # High Yield Corporate Bond ETF
-    "vix": "^VIX"             # CBOE Volatility Index
+    "vix": "^VIX",            # CBOE Volatility Index
+
+    # Tab 4: Structural & Global Trade
+    "dxy": "UUP",             # Invesco DB US Dollar Index Bullish Fund (Broad USD liquidity)
+    "tips": "TIP",            # iShares TIPS Bond ETF (Inflation-protected real yield proxy)
+    "fxi": "FXI",             # iShares China Large-Cap ETF (Surplus exporter industrial proxy)
+    "ewg": "EWG",             # iShares MSCI Germany ETF (European surplus exporter proxy)
+    "soxx": "SOXX",           # iShares Semiconductor ETF (Cross-border tech value chain)
+    "dbb": "DBB"              # Invesco DB Base Metals Fund (Broad industrial input demand)
 }
 
 def fetch_macro_series():
@@ -39,7 +47,6 @@ def fetch_macro_series():
             prices = []
             for date, row in hist.iterrows():
                 val = float(row["Close"])
-                # Safeguard: only divide ^TNX if Yahoo ever reverts to x10 quoting
                 if sym == "^TNX" and val > 20:
                     val = val / 10.0
                 prices.append({
@@ -69,7 +76,6 @@ def fetch_macro_series():
         ratio_prices = []
         for d in common_dates:
             if g_hist[d] > 0:
-                # Scaled x1000 for clean readability (e.g. ~2.35)
                 ratio_val = (c_hist[d] / g_hist[d]) * 1000
                 ratio_prices.append({
                     "date": d,
@@ -92,4 +98,4 @@ if __name__ == "__main__":
     data = fetch_macro_series()
     with open("data.json", "w") as f:
         json.dump(data, f, indent=2)
-    print("Successfully generated v1.1 data.json")
+    print("Successfully generated v1.2 data.json")
