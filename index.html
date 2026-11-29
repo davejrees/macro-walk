@@ -17,12 +17,20 @@
       --accent: #38bdf8;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
-    body {
+    html, body {
+      height: 100%;
       background: var(--bg);
       color: var(--text);
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      padding: 16px;
-      padding-bottom: 48px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .top-bar {
+      padding: 16px 16px 0 16px;
+      background: var(--bg);
+      z-index: 10;
+      flex-shrink: 0;
     }
     header {
       margin-bottom: 14px;
@@ -34,34 +42,53 @@
     .updated { font-size: 0.72rem; color: var(--text-muted); }
     
     .tabs {
-      position: sticky;
-      top: 8px;
-      z-index: 10;
       display: grid;
-      grid-template-columns: 1fr 1fr 1fr;
-      gap: 6px;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 4px;
       background: var(--nav-bg);
-      padding: 5px;
+      padding: 4px;
       border-radius: 12px;
       border: 1px solid var(--border);
-      margin-bottom: 16px;
+      margin-bottom: 12px;
       box-shadow: 0 8px 20px rgba(0, 0, 0, 0.45);
     }
     .tab-btn {
       background: transparent;
       border: none;
       color: var(--text-muted);
-      font-size: 0.78rem;
+      font-size: 0.73rem;
       font-weight: 600;
-      padding: 9px 4px;
+      padding: 9px 2px;
       border-radius: 8px;
       cursor: pointer;
       transition: all 0.15s ease;
+      white-space: nowrap;
     }
     .tab-btn.active {
       background: var(--card);
       color: var(--accent);
       box-shadow: 0 1px 3px rgba(0,0,0,0.3);
+    }
+
+    /* Swipeable Horizontal Track */
+    .swipe-track {
+      display: flex;
+      flex: 1;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scroll-behavior: smooth;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+    }
+    .swipe-track::-webkit-scrollbar {
+      display: none;
+    }
+    .tab-pane {
+      width: 100%;
+      flex-shrink: 0;
+      scroll-snap-align: start;
+      overflow-y: auto;
+      padding: 4px 16px 48px 16px;
     }
 
     .grid {
@@ -114,23 +141,33 @@
   </style>
 </head>
 <body>
-  <header>
-    <div>
-      <h1>Macro Walk</h1>
-      <div class="subtitle">Physical & Financial Pulse</div>
-    </div>
-    <div id="timestamp" class="updated">Loading...</div>
-  </header>
+  <div class="top-bar">
+    <header>
+      <div>
+        <h1>Macro Walk</h1>
+        <div class="subtitle">Physical & Financial Pulse</div>
+      </div>
+      <div id="timestamp" class="updated">Loading...</div>
+    </header>
 
-  <nav class="tabs">
-    <button class="tab-btn active" data-tab="physical">Physical</button>
-    <button class="tab-btn" data-tab="rates">Rates & FX</button>
-    <button class="tab-btn" data-tab="risk">Liquidity</button>
-  </nav>
+    <nav class="tabs" id="tab-nav">
+      <button class="tab-btn active" data-index="0">Physical</button>
+      <button class="tab-btn" data-index="1">Rates & FX</button>
+      <button class="tab-btn" data-index="2">Liquidity</button>
+      <button class="tab-btn" data-index="3">Trade & Struct.</button>
+    </nav>
+  </div>
 
-  <div class="grid" id="dashboard-grid"></div>
+  <main class="swipe-track" id="swipe-track">
+    <section class="tab-pane"><div class="grid" id="grid-physical"></div></section>
+    <section class="tab-pane"><div class="grid" id="grid-rates"></div></section>
+    <section class="tab-pane"><div class="grid" id="grid-risk"></div></section>
+    <section class="tab-pane"><div class="grid" id="grid-structural"></div></section>
+  </main>
 
   <script>
+    const TAB_KEYS = ["physical", "rates", "risk", "structural"];
+
     const TABS = {
       physical: [
         { key: "brent", label: "Brent Crude Oil", unit: "$/bbl", note: "Upstream energy; 7–14d forecourt pass-through" },
@@ -142,7 +179,7 @@
       ],
       rates: [
         { key: "gbpusd", label: "GBP / USD", unit: "", note: "Purchasing power & imported energy inflation shield" },
-        { key: "uk10y", label: "UK 10Y Gilt", unit: "%", note: "Domestic borrowing cost & BoE expectations" },
+        { key: "uk10y", label: "UK Gilts ETF (IGLT)", unit: "£", note: "Domestic gilt pricing & BoE rate expectations" },
         { key: "us10y", label: "US 10Y Treasury", unit: "%", note: "Global risk-free rate & funding conditions" },
         { key: "gold", label: "Gold", unit: "$/oz", note: "Monetary devaluation & fiscal stress hedge" },
         { key: "cu_au", label: "Copper / Gold Ratio", unit: "×10³", note: "Rising = industrial growth; falling = flight to safety" }
@@ -151,18 +188,27 @@
         { key: "ndx", label: "NASDAQ-100", unit: "pts", note: "Mag 7 mega-cap tech & global liquidity pulse" },
         { key: "hyg", label: "High Yield ETF (HYG)", unit: "$", note: "Corporate credit stress & default appetite" },
         { key: "vix", label: "VIX Volatility", unit: "idx", note: "<15 calm; 20–25 hedging; >30 acute market stress" }
+      ],
+      structural: [
+        { key: "dxy", label: "US Dollar Index (UUP)", unit: "$", note: "Global dollar liquidity & reserve-asset capital inflows" },
+        { key: "tips", label: "US TIPS Bond ETF (TIP)", unit: "$", note: "Inflation-adjusted real rate & safe-asset demand" },
+        { key: "fxi", label: "China Large-Cap (FXI)", unit: "$", note: "Surplus industrial exporter & domestic stimulus pulse" },
+        { key: "ewg", label: "Germany Equities (EWG)", unit: "$", note: "European export powerhouse & wage/demand balance" },
+        { key: "soxx", label: "Semiconductors (SOXX)", unit: "$", note: "Cross-border high-tech value chain throughput" },
+        { key: "dbb", label: "Base Metals Basket (DBB)", unit: "$", note: "Broad global industrial & infrastructure input demand" }
       ]
     };
 
-    let currentTab = "physical";
     let cachedPayload = null;
+    let activeIndex = 0;
 
     function drawSparkline(canvas, history) {
       if (!history || history.length < 2) return;
       const ctx = canvas.getContext('2d');
       const dpr = window.devicePixelRatio || 1;
       const rect = canvas.getBoundingClientRect();
-      
+      if (rect.width === 0) return;
+
       canvas.width = rect.width * dpr;
       canvas.height = rect.height * dpr;
       ctx.scale(dpr, dpr);
@@ -189,66 +235,89 @@
       ctx.stroke();
     }
 
-    function renderActiveTab() {
-      const grid = document.getElementById("dashboard-grid");
+    function renderAllTabs() {
       if (!cachedPayload) return;
 
-      grid.innerHTML = "";
-      const items = TABS[currentTab] || [];
+      TAB_KEYS.forEach(tabKey => {
+        const grid = document.getElementById(`grid-${tabKey}`);
+        if (!grid) return;
+        grid.innerHTML = "";
 
-      items.forEach(item => {
-        const s = cachedPayload.series[item.key];
-        if (!s) return;
+        const items = TABS[tabKey] || [];
+        items.forEach(item => {
+          const s = cachedPayload.series[item.key];
+          if (!s) return;
 
-        const isPositive = s.delta_pct >= 0;
-        const sign = isPositive ? "+" : "";
-        const deltaClass = isPositive ? "up" : "down";
+          const isPositive = s.delta_pct >= 0;
+          const sign = isPositive ? "+" : "";
+          const deltaClass = isPositive ? "up" : "down";
 
-        const card = document.createElement("div");
-        card.className = "card";
-        card.innerHTML = `
-          <div class="card-top">
-            <span class="label">${item.label}</span>
-            <span class="delta ${deltaClass}">${sign}${s.delta_pct.toFixed(2)}%</span>
-          </div>
-          <div class="value">${s.current.toLocaleString()} <span class="unit">${item.unit}</span></div>
-          <canvas id="cvs-${item.key}"></canvas>
-          <div class="subtitle">${item.note}</div>
-        `;
-        grid.appendChild(card);
+          const card = document.createElement("div");
+          card.className = "card";
+          card.innerHTML = `
+            <div class="card-top">
+              <span class="label">${item.label}</span>
+              <span class="delta ${deltaClass}">${sign}${s.delta_pct.toFixed(2)}%</span>
+            </div>
+            <div class="value">${s.current.toLocaleString()} <span class="unit">${item.unit}</span></div>
+            <canvas id="cvs-${item.key}"></canvas>
+            <div class="subtitle">${item.note}</div>
+          `;
+          grid.appendChild(card);
 
-        const canvas = document.getElementById(`cvs-${item.key}`);
-        drawSparkline(canvas, s.history);
+          const canvas = document.getElementById(`cvs-${item.key}`);
+          drawSparkline(canvas, s.history);
+        });
+      });
+    }
+
+    function setActiveButton(index) {
+      if (index === activeIndex) return;
+      activeIndex = index;
+      document.querySelectorAll(".tab-btn").forEach((btn, i) => {
+        btn.classList.toggle("active", i === index);
       });
     }
 
     async function loadMorningData() {
       const ts = document.getElementById("timestamp");
-      const grid = document.getElementById("dashboard-grid");
+      const firstGrid = document.getElementById("grid-physical");
 
       try {
         const res = await fetch(`data.json?t=${Date.now()}`);
         if (!res.ok) throw new Error("Awaiting data");
         cachedPayload = await res.json();
         ts.innerText = `Updated: ${cachedPayload.last_updated}`;
-        renderActiveTab();
+        renderAllTabs();
       } catch (err) {
         ts.innerText = "Syncing live data...";
-        grid.innerHTML = `<div class="card"><div class="label">Status</div><div class="value">Fetching morning data...</div><div class="subtitle">Run the GitHub Action once to populate new tickers.</div></div>`;
+        firstGrid.innerHTML = `<div class="card"><div class="label">Status</div><div class="value">Fetching morning data...</div><div class="subtitle">Run the GitHub Action once to populate new tickers.</div></div>`;
       }
     }
 
+    const track = document.getElementById("swipe-track");
+
+    // Button click -> smooth scroll to pane
     document.querySelectorAll(".tab-btn").forEach(btn => {
       btn.addEventListener("click", () => {
-        document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
-        btn.classList.add("active");
-        currentTab = btn.dataset.tab;
-        renderActiveTab();
+        const idx = Number(btn.dataset.index);
+        setActiveButton(idx);
+        track.scrollTo({ left: track.clientWidth * idx, behavior: "smooth" });
       });
     });
 
+    // Horizontal swipe -> sync active button
+    track.addEventListener("scroll", () => {
+      if (track.clientWidth === 0) return;
+      const idx = Math.round(track.scrollLeft / track.clientWidth);
+      setActiveButton(idx);
+    }, { passive: true });
+
     window.addEventListener("DOMContentLoaded", loadMorningData);
-    window.addEventListener("resize", renderActiveTab);
+    window.addEventListener("resize", () => {
+      renderAllTabs();
+      track.scrollTo({ left: track.clientWidth * activeIndex, behavior: "instant" });
+    });
   </script>
 </body>
 </html>
