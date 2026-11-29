@@ -13,22 +13,27 @@ TICKERS = {
 
     # Tab 2: Rates, FX & Inflation
     "gbpusd": "GBPUSD=X",     # GBP / USD
-    "uk10y": "IGLT.L",        # UK Gilts ETF (Proxy for UK 10Y Gilt price/yield conditions)
+    "uk10y": "IGLT.L",        # UK Gilts ETF (Proxy for UK 10Y Gilt conditions)
     "us10y": "^TNX",          # US 10-Year Treasury Yield
     "gold": "GC=F",           # Gold Futures ($/oz)
 
-    # Tab 3: Liquidity & Risk
-    "ndx": "^NDX",            # NASDAQ-100 (Mag 7 & tech liquidity)
+    # Tab 3: Liquidity & Risk (Global Exchanges + Credit/Vol)
+    "sp500": "^GSPC",         # S&P 500 (US Broad Market / NYSE)
+    "ndx": "^NDX",            # NASDAQ-100 (US Tech & Liquidity)
+    "ftse": "^FTSE",          # FTSE 100 (London Stock Exchange)
+    "stoxx": "^STOXX50E",     # EURO STOXX 50 (Eurozone Blue Chips)
+    "nikkei": "^N225",        # Nikkei 225 (Tokyo Stock Exchange)
+    "hsi": "^HSI",            # Hang Seng Index (Hong Kong Stock Exchange)
     "hyg": "HYG",             # High Yield Corporate Bond ETF
     "vix": "^VIX",            # CBOE Volatility Index
 
     # Tab 4: Structural & Global Trade
-    "dxy": "UUP",             # Invesco DB US Dollar Index Bullish Fund (Broad USD liquidity)
-    "tips": "TIP",            # iShares TIPS Bond ETF (Inflation-protected real yield proxy)
-    "fxi": "FXI",             # iShares China Large-Cap ETF (Surplus exporter industrial proxy)
-    "ewg": "EWG",             # iShares MSCI Germany ETF (European surplus exporter proxy)
-    "soxx": "SOXX",           # iShares Semiconductor ETF (Cross-border tech value chain)
-    "dbb": "DBB"              # Invesco DB Base Metals Fund (Broad industrial input demand)
+    "dxy": "UUP",             # Invesco DB US Dollar Index Bullish Fund
+    "tips": "TIP",            # iShares TIPS Bond ETF
+    "fxi": "FXI",             # iShares China Large-Cap ETF
+    "ewg": "EWG",             # iShares MSCI Germany ETF
+    "soxx": "SOXX",           # iShares Semiconductor ETF
+    "dbb": "DBB"              # Invesco DB Base Metals Fund
 }
 
 def fetch_macro_series():
@@ -98,4 +103,4 @@ if __name__ == "__main__":
     data = fetch_macro_series()
     with open("data.json", "w") as f:
         json.dump(data, f, indent=2)
-    print("Successfully generated v1.2 data.json")
+    print("Successfully generated v1.3 data.json")
