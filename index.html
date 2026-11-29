@@ -8,6 +8,7 @@
     :root {
       --bg: #0b0f19;
       --card: #131b2e;
+      --card-back: #172138;
       --nav-bg: #0f1626;
       --border: #1e293b;
       --text: #f8fafc;
@@ -99,14 +100,39 @@
     @media (min-width: 600px) {
       .grid { grid-template-columns: 1fr 1fr; }
     }
-    .card {
+
+    /* 3D Flip Card Container */
+    .card-scene {
+      perspective: 1000px;
+      cursor: pointer;
+    }
+    .card-inner {
+      position: relative;
+      width: 100%;
+      display: grid;
+      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+      transform-style: preserve-3d;
+    }
+    .card-scene.flipped .card-inner {
+      transform: rotateY(180deg);
+    }
+    .card-face {
+      grid-area: 1 / 1;
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: 12px;
       padding: 14px;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
       display: flex;
       flex-direction: column;
+      justify-content: space-between;
       gap: 8px;
+    }
+    .card-back {
+      background: var(--card-back);
+      border-color: rgba(56, 189, 248, 0.35);
+      transform: rotateY(180deg);
     }
     .card-top {
       display: flex;
@@ -114,6 +140,12 @@
       align-items: center;
     }
     .label { font-size: 0.85rem; font-weight: 600; color: var(--text-muted); }
+    .card-back .label { color: var(--accent); }
+    .flip-hint {
+      font-size: 0.68rem;
+      color: var(--text-muted);
+      opacity: 0.75;
+    }
     .delta {
       font-size: 0.78rem;
       font-weight: 600;
@@ -133,6 +165,12 @@
       color: var(--text-muted);
     }
     .subtitle { font-size: 0.72rem; color: var(--text-muted); line-height: 1.35; }
+    .explainer {
+      font-size: 0.8rem;
+      color: var(--text);
+      line-height: 1.45;
+      margin: auto 0;
+    }
     canvas {
       width: 100%;
       height: 46px;
@@ -145,7 +183,7 @@
     <header>
       <div>
         <h1>Macro Walk</h1>
-        <div class="subtitle">Physical & Financial Pulse</div>
+        <div class="subtitle">Physical & Financial Pulse • Tap any tile to flip</div>
       </div>
       <div id="timestamp" class="updated">Loading...</div>
     </header>
@@ -170,32 +208,187 @@
 
     const TABS = {
       physical: [
-        { key: "brent", label: "Brent Crude Oil", unit: "$/bbl", note: "Upstream energy; 7–14d forecourt pass-through" },
-        { key: "natgas", label: "Natural Gas", unit: "$/MMBtu", note: "Marginal power generation & commercial overhead" },
-        { key: "zim", label: "Container Freight (ZIM)", unit: "$", note: "Spot ocean box capacity & port bottleneck proxy" },
-        { key: "bdry", label: "Dry Bulk Freight (BDRY)", unit: "$", note: "Raw commodity & grain vessel freight rates" },
-        { key: "copper", label: "Doctor Copper", unit: "$/lb", note: "Global manufacturing & infrastructure demand" },
-        { key: "wheat", label: "CBOT Wheat", unit: "¢/bu", note: "Subsistence & staple food input pricing" }
+        {
+          key: "brent",
+          label: "Brent Crude Oil",
+          unit: "$/bbl",
+          note: "Upstream energy; 7–14d forecourt pass-through",
+          detail: "The global benchmark for seaborne crude oil. Rising prices feed straight into transport, plastics, and UK petrol forecourts within 1–2 weeks, acting as an immediate tax on consumer spending."
+        },
+        {
+          key: "natgas",
+          label: "Natural Gas",
+          unit: "$/MMBtu",
+          note: "Marginal power generation & commercial overhead",
+          detail: "Tracks wholesale natural gas prices. Because gas-fired power plants frequently set the marginal price of electricity in Europe and the UK, spikes quickly squeeze household energy bills and heavy industry."
+        },
+        {
+          key: "zim",
+          label: "Container Freight (ZIM)",
+          unit: "$",
+          note: "Spot ocean box capacity & port bottleneck proxy",
+          detail: "ZIM operates heavily on spot container shipping routes. Sharp rallies signal congested ports, maritime chokepoint diversions, or surging demand for finished manufactured goods."
+        },
+        {
+          key: "bdry",
+          label: "Dry Bulk Freight (BDRY)",
+          unit: "$",
+          note: "Raw commodity & grain vessel freight rates",
+          detail: "Tracks daily charter rates for massive Capesize and Panamax ships hauling iron ore, coal, and grain. Unlike finished goods, dry bulk measures raw industrial and agricultural appetite at the very start of the supply chain."
+        },
+        {
+          key: "copper",
+          label: "Doctor Copper",
+          unit: "$/lb",
+          note: "Global manufacturing & infrastructure demand",
+          detail: "Nicknamed 'Doctor Copper' for its track record diagnosing global growth. Essential in wiring, power grids, EVs, and construction—falling prices warn of cooling global factory orders."
+        },
+        {
+          key: "wheat",
+          label: "CBOT Wheat",
+          unit: "¢/bu",
+          note: "Subsistence & staple food input pricing",
+          detail: "Benchmark global grain contract (in cents per bushel). Sustained moves drive grocery inflation and directly stress emerging-market trade balances and social stability."
+        }
       ],
       rates: [
-        { key: "gbpusd", label: "GBP / USD", unit: "", note: "Purchasing power & imported energy inflation shield" },
-        { key: "uk10y", label: "UK Gilts ETF (IGLT)", unit: "£", note: "Domestic gilt pricing & BoE rate expectations" },
-        { key: "us10y", label: "US 10Y Treasury", unit: "%", note: "Global risk-free rate & funding conditions" },
-        { key: "gold", label: "Gold", unit: "$/oz", note: "Monetary devaluation & fiscal stress hedge" },
-        { key: "cu_au", label: "Copper / Gold Ratio", unit: "×10³", note: "Rising = industrial growth; falling = flight to safety" }
+        {
+          key: "gbpusd",
+          label: "GBP / USD",
+          unit: "",
+          note: "Purchasing power & imported energy inflation shield",
+          detail: "How many US dollars £1 buys. Because oil, gas, and commodities are priced in USD, a weaker pound amplifies UK imported inflation even if global commodity prices stay flat."
+        },
+        {
+          key: "uk10y",
+          label: "UK Gilts ETF (IGLT)",
+          unit: "£",
+          note: "Domestic gilt pricing & BoE rate expectations",
+          detail: "Tracks UK government bonds (Gilts). Bond prices move inversely to yields: falling IGLT prices mean UK borrowing costs are rising as markets price in stickier inflation or tighter Bank of England policy."
+        },
+        {
+          key: "us10y",
+          label: "US 10Y Treasury",
+          unit: "%",
+          note: "Global risk-free rate & funding conditions",
+          detail: "The anchor yield for global finance. Rising yields tighten financial conditions worldwide, pressuring stock valuations and making dollar-denominated debt more expensive to service."
+        },
+        {
+          key: "gold",
+          label: "Gold",
+          unit: "$/oz",
+          note: "Monetary devaluation & fiscal stress hedge",
+          detail: "Non-yielding monetary reserve asset. Rallies when real interest rates fall, central banks diversify away from fiat reserves, or geopolitical and sovereign debt risks rise."
+        },
+        {
+          key: "cu_au",
+          label: "Copper / Gold Ratio",
+          unit: "×10³",
+          note: "Rising = industrial growth; falling = flight to safety",
+          detail: "Divides industrial demand (Copper) by defensive fear (Gold). A rising ratio signals reflation and healthy global expansion; a falling ratio flags defensive positioning and economic slowdown."
+        }
       ],
       risk: [
-        { key: "ndx", label: "NASDAQ-100", unit: "pts", note: "Mag 7 mega-cap tech & global liquidity pulse" },
-        { key: "hyg", label: "High Yield ETF (HYG)", unit: "$", note: "Corporate credit stress & default appetite" },
-        { key: "vix", label: "VIX Volatility", unit: "idx", note: "<15 calm; 20–25 hedging; >30 acute market stress" }
+        {
+          key: "sp500",
+          label: "S&P 500 (NYSE)",
+          unit: "pts",
+          note: "US large-cap benchmark & global equity anchor",
+          detail: "Tracks the 500 largest US public companies. As the primary destination for global excess savings, it reflects overall institutional risk appetite and US corporate earnings power."
+        },
+        {
+          key: "ndx",
+          label: "NASDAQ-100",
+          unit: "pts",
+          note: "Mega-cap tech & global liquidity pulse",
+          detail: "Heavily weighted toward mega-cap tech and AI leaders. Highly sensitive to long-term interest rates and global central bank liquidity conditions."
+        },
+        {
+          key: "ftse",
+          label: "FTSE 100 (London)",
+          unit: "pts",
+          note: "UK blue-chip energy, mining & banking index",
+          detail: "Tracks the 100 largest companies on the London Stock Exchange. Heavily tilted toward multinational energy, mining, and banks—often benefiting when commodity prices rise or sterling dips."
+        },
+        {
+          key: "stoxx",
+          label: "EURO STOXX 50",
+          unit: "pts",
+          note: "Eurozone industrial & luxury export leaders",
+          detail: "Tracks 50 blue-chip companies across the Eurozone. Acts as a barometer for European industrial exports, bank lending health, and global luxury/consumer demand."
+        },
+        {
+          key: "nikkei",
+          label: "Nikkei 225 (Tokyo)",
+          unit: "pts",
+          note: "Japanese export giants & Yen carry-trade gauge",
+          detail: "Japan's flagship stock index. Closely tied to global manufacturing cycles, semiconductor equipment demand, and movements in the Japanese Yen."
+        },
+        {
+          key: "hsi",
+          label: "Hang Seng (Hong Kong)",
+          unit: "pts",
+          note: "Offshore Chinese tech & Asian capital flows",
+          detail: "Tracks major companies listed in Hong Kong, serving as the primary window for international investors pricing Chinese stimulus, property stress, and Asian liquidity."
+        },
+        {
+          key: "hyg",
+          label: "High Yield ETF (HYG)",
+          unit: "$",
+          note: "Corporate credit stress & default appetite",
+          detail: "Tracks sub-investment-grade ('junk') corporate bonds. Credit markets often spot trouble before stocks: sharp drops in HYG warn that weaker companies are struggling to refinance debt."
+        },
+        {
+          key: "vix",
+          label: "VIX Volatility",
+          unit: "idx",
+          note: "<15 calm; 20–25 hedging; >30 acute market stress",
+          detail: "Wall Street's 'fear gauge,' measuring implied 30-day volatility from S&P 500 options. Readings below 15 indicate complacency; spikes above 30 signal forced selling and acute market stress."
+        }
       ],
       structural: [
-        { key: "dxy", label: "US Dollar Index (UUP)", unit: "$", note: "Global dollar liquidity & reserve-asset capital inflows" },
-        { key: "tips", label: "US TIPS Bond ETF (TIP)", unit: "$", note: "Inflation-adjusted real rate & safe-asset demand" },
-        { key: "fxi", label: "China Large-Cap (FXI)", unit: "$", note: "Surplus industrial exporter & domestic stimulus pulse" },
-        { key: "ewg", label: "Germany Equities (EWG)", unit: "$", note: "European export powerhouse & wage/demand balance" },
-        { key: "soxx", label: "Semiconductors (SOXX)", unit: "$", note: "Cross-border high-tech value chain throughput" },
-        { key: "dbb", label: "Base Metals Basket (DBB)", unit: "$", note: "Broad global industrial & infrastructure input demand" }
+        {
+          key: "dxy",
+          label: "US Dollar Index (UUP)",
+          unit: "$",
+          note: "Global dollar liquidity & reserve-asset inflows",
+          detail: "Tracks the US dollar against major trading partners. A surging dollar drains global liquidity, squeezes foreign borrowers with USD debt, and reflects foreign savings flowing into US safe assets."
+        },
+        {
+          key: "tips",
+          label: "US TIPS Bond ETF (TIP)",
+          unit: "$",
+          note: "Inflation-protected real rate & safe-asset demand",
+          detail: "Tracks US Treasury Inflation-Protected Securities. Rising TIP prices mean 'real' (inflation-adjusted) yields are falling—historically driven by global excess savings chasing scarce safe assets."
+        },
+        {
+          key: "fxi",
+          label: "China Large-Cap (FXI)",
+          unit: "$",
+          note: "Surplus industrial exporter & stimulus pulse",
+          detail: "Tracks top Chinese state and tech firms. Reflects the balance between China's export-heavy industrial capacity and domestic efforts to boost household consumption."
+        },
+        {
+          key: "ewg",
+          label: "Germany Equities (EWG)",
+          unit: "$",
+          note: "European export powerhouse & demand balance",
+          detail: "Tracks German large- and mid-cap stocks. Mirrors Europe's premier manufacturing surplus economy and its sensitivity to energy costs, global trade volumes, and fiscal policy."
+        },
+        {
+          key: "soxx",
+          label: "Semiconductors (SOXX)",
+          unit: "$",
+          note: "Cross-border high-tech value chain throughput",
+          detail: "Tracks global chipmakers and equipment suppliers. Semiconductors are the ultimate modern global value chain—spanning US design, European lithography, and East Asian fabrication."
+        },
+        {
+          key: "dbb",
+          label: "Base Metals Basket (DBB)",
+          unit: "$",
+          note: "Broad global industrial & infrastructure demand",
+          detail: "Equal-weighted basket of copper, aluminum, and zinc futures. Smooths out single-metal quirks to show whether global physical construction and heavy manufacturing are expanding."
+        }
       ]
     };
 
@@ -252,18 +445,34 @@
           const sign = isPositive ? "+" : "";
           const deltaClass = isPositive ? "up" : "down";
 
-          const card = document.createElement("div");
-          card.className = "card";
-          card.innerHTML = `
-            <div class="card-top">
-              <span class="label">${item.label}</span>
-              <span class="delta ${deltaClass}">${sign}${s.delta_pct.toFixed(2)}%</span>
+          const scene = document.createElement("div");
+          scene.className = "card-scene";
+          scene.innerHTML = `
+            <div class="card-inner">
+              <div class="card-face card-front">
+                <div class="card-top">
+                  <span class="label">${item.label}</span>
+                  <span class="delta ${deltaClass}">${sign}${s.delta_pct.toFixed(2)}%</span>
+                </div>
+                <div class="value">${s.current.toLocaleString()} <span class="unit">${item.unit}</span></div>
+                <canvas id="cvs-${item.key}"></canvas>
+                <div class="subtitle">${item.note}</div>
+              </div>
+              <div class="card-face card-back">
+                <div class="card-top">
+                  <span class="label">${item.label}</span>
+                  <span class="flip-hint">Tap to return ↺</span>
+                </div>
+                <p class="explainer">${item.detail}</p>
+              </div>
             </div>
-            <div class="value">${s.current.toLocaleString()} <span class="unit">${item.unit}</span></div>
-            <canvas id="cvs-${item.key}"></canvas>
-            <div class="subtitle">${item.note}</div>
           `;
-          grid.appendChild(card);
+
+          scene.addEventListener("click", () => {
+            scene.classList.toggle("flipped");
+          });
+
+          grid.appendChild(scene);
 
           const canvas = document.getElementById(`cvs-${item.key}`);
           drawSparkline(canvas, s.history);
@@ -291,13 +500,12 @@
         renderAllTabs();
       } catch (err) {
         ts.innerText = "Syncing live data...";
-        firstGrid.innerHTML = `<div class="card"><div class="label">Status</div><div class="value">Fetching morning data...</div><div class="subtitle">Run the GitHub Action once to populate new tickers.</div></div>`;
+        firstGrid.innerHTML = `<div class="card-face"><div class="label">Status</div><div class="value">Fetching morning data...</div><div class="subtitle">Run the GitHub Action once to populate new tickers.</div></div>`;
       }
     }
 
     const track = document.getElementById("swipe-track");
 
-    // Button click -> smooth scroll to pane
     document.querySelectorAll(".tab-btn").forEach(btn => {
       btn.addEventListener("click", () => {
         const idx = Number(btn.dataset.index);
@@ -306,7 +514,6 @@
       });
     });
 
-    // Horizontal swipe -> sync active button
     track.addEventListener("scroll", () => {
       if (track.clientWidth === 0) return;
       const idx = Math.round(track.scrollLeft / track.clientWidth);
