@@ -1,9 +1,10 @@
 {
-  "last_updated": "2026-12-04 05:26 UTC",
+  "last_updated": "2026-12-04 17:33 UTC",
   "series": {
     "brent": {
-      "current": 89.32,
-      "delta_pct": -3.89,
+      "symbol": "BZ=F",
+      "current": 91.26,
+      "delta_pct": -1.81,
       "history": [
         {
           "date": "2026-11-04",
@@ -91,13 +92,15 @@
         },
         {
           "date": "2026-12-04",
-          "price": 89.32
+          "price": 91.26
         }
-      ]
+      ],
+      "error": null
     },
     "natgas": {
-      "current": 3.682,
-      "delta_pct": 0.63,
+      "symbol": "NG=F",
+      "current": 3.586,
+      "delta_pct": -2.0,
       "history": [
         {
           "date": "2026-11-04",
@@ -185,13 +188,15 @@
         },
         {
           "date": "2026-12-04",
-          "price": 3.682
+          "price": 3.586
         }
-      ]
+      ],
+      "error": null
     },
     "zim": {
-      "current": 30.8,
-      "delta_pct": -0.55,
+      "symbol": "ZIM",
+      "current": 30.765,
+      "delta_pct": -0.11,
       "history": [
         {
           "date": "2026-11-04",
@@ -276,12 +281,18 @@
         {
           "date": "2026-12-03",
           "price": 30.8
+        },
+        {
+          "date": "2026-12-04",
+          "price": 30.765
         }
-      ]
+      ],
+      "error": null
     },
     "bdry": {
+      "symbol": "BDRY",
       "current": 14.26,
-      "delta_pct": 6.82,
+      "delta_pct": 0.0,
       "history": [
         {
           "date": "2026-11-04",
@@ -366,12 +377,18 @@
         {
           "date": "2026-12-03",
           "price": 14.26
+        },
+        {
+          "date": "2026-12-04",
+          "price": 14.26
         }
-      ]
+      ],
+      "error": null
     },
     "copper": {
-      "current": 5.568,
-      "delta_pct": -0.89,
+      "symbol": "HG=F",
+      "current": 5.667,
+      "delta_pct": 0.87,
       "history": [
         {
           "date": "2026-11-04",
@@ -459,13 +476,15 @@
         },
         {
           "date": "2026-12-04",
-          "price": 5.568
+          "price": 5.667
         }
-      ]
+      ],
+      "error": null
     },
     "wheat": {
-      "current": 589.0,
-      "delta_pct": 4.9,
+      "symbol": "ZW=F",
+      "current": 586.25,
+      "delta_pct": 4.41,
       "history": [
         {
           "date": "2026-11-04",
@@ -553,13 +572,15 @@
         },
         {
           "date": "2026-12-04",
-          "price": 589.0
+          "price": 586.25
         }
-      ]
+      ],
+      "error": null
     },
     "gbpusd": {
-      "current": 1.295,
-      "delta_pct": -0.54,
+      "symbol": "GBPUSD=X",
+      "current": 1.3,
+      "delta_pct": -0.15,
       "history": [
         {
           "date": "2026-11-04",
@@ -651,18 +672,16 @@
         },
         {
           "date": "2026-12-04",
-          "price": 1.295
+          "price": 1.3
         }
-      ]
+      ],
+      "error": null
     },
     "uk10y": {
-      "current": NaN,
-      "delta_pct": NaN,
+      "symbol": "IGLT.L",
+      "current": 9.52,
+      "delta_pct": 0.56,
       "history": [
-        {
-          "date": "2026-11-03",
-          "price": 9.439
-        },
         {
           "date": "2026-11-04",
           "price": 9.505
@@ -749,18 +768,20 @@
         },
         {
           "date": "2026-12-03",
-          "price": NaN
+          "price": 9.467
+        },
+        {
+          "date": "2026-12-04",
+          "price": 9.52
         }
-      ]
+      ],
+      "error": null
     },
     "us10y": {
-      "current": 5.076,
-      "delta_pct": 0.0,
+      "symbol": "^TNX",
+      "current": 5.004,
+      "delta_pct": -1.42,
       "history": [
-        {
-          "date": "2026-11-03",
-          "price": 4.952
-        },
         {
           "date": "2026-11-04",
           "price": 4.894
@@ -844,12 +865,18 @@
         {
           "date": "2026-12-03",
           "price": 5.076
+        },
+        {
+          "date": "2026-12-04",
+          "price": 5.004
         }
-      ]
+      ],
+      "error": null
     },
     "gold": {
-      "current": 3692.7,
-      "delta_pct": -2.07,
+      "symbol": "GC=F",
+      "current": 3795.1,
+      "delta_pct": 0.64,
       "history": [
         {
           "date": "2026-11-04",
@@ -937,13 +964,15 @@
         },
         {
           "date": "2026-12-04",
-          "price": 3692.7
+          "price": 3795.1
         }
-      ]
+      ],
+      "error": null
     },
     "sp500": {
-      "current": 7405.98,
-      "delta_pct": 0.06,
+      "symbol": "^GSPC",
+      "current": 7317.21,
+      "delta_pct": -1.2,
       "history": [
         {
           "date": "2026-11-04",
@@ -1028,12 +1057,18 @@
         {
           "date": "2026-12-03",
           "price": 7405.98
+        },
+        {
+          "date": "2026-12-04",
+          "price": 7317.21
         }
-      ]
+      ],
+      "error": null
     },
     "ndx": {
-      "current": 27610.99,
-      "delta_pct": 0.89,
+      "symbol": "^NDX",
+      "current": 27000.832,
+      "delta_pct": -2.21,
       "history": [
         {
           "date": "2026-11-04",
@@ -1118,17 +1153,19 @@
         {
           "date": "2026-12-03",
           "price": 27610.99
+        },
+        {
+          "date": "2026-12-04",
+          "price": 27000.832
         }
-      ]
+      ],
+      "error": null
     },
     "ftse": {
-      "current": 10926.5,
-      "delta_pct": 0.02,
+      "symbol": "^FTSE",
+      "current": 10976.26,
+      "delta_pct": 0.46,
       "history": [
-        {
-          "date": "2026-11-03",
-          "price": 10638.4
-        },
         {
           "date": "2026-11-04",
           "price": 10829.2
@@ -1216,17 +1253,19 @@
         {
           "date": "2026-12-03",
           "price": 10926.5
+        },
+        {
+          "date": "2026-12-04",
+          "price": 10976.26
         }
-      ]
+      ],
+      "error": null
     },
     "stoxx": {
-      "current": 6221.01,
-      "delta_pct": 0.17,
+      "symbol": "^STOXX50E",
+      "current": 6201.54,
+      "delta_pct": -0.31,
       "history": [
-        {
-          "date": "2026-11-03",
-          "price": 6144.56
-        },
         {
           "date": "2026-11-04",
           "price": 6265.71
@@ -1314,12 +1353,18 @@
         {
           "date": "2026-12-03",
           "price": 6221.01
+        },
+        {
+          "date": "2026-12-04",
+          "price": 6201.54
         }
-      ]
+      ],
+      "error": null
     },
     "nikkei": {
-      "current": 60291.07,
-      "delta_pct": -2.14,
+      "symbol": "^N225",
+      "current": 61609.898,
+      "delta_pct": 1.61,
       "history": [
         {
           "date": "2026-11-04",
@@ -1404,16 +1449,14 @@
         {
           "date": "2026-12-03",
           "price": 61609.898
-        },
-        {
-          "date": "2026-12-04",
-          "price": 60291.07
         }
-      ]
+      ],
+      "error": null
     },
     "hsi": {
-      "current": 22343.48,
-      "delta_pct": -0.86,
+      "symbol": "^HSI",
+      "current": 22536.619,
+      "delta_pct": -0.56,
       "history": [
         {
           "date": "2026-11-04",
@@ -1502,16 +1545,14 @@
         {
           "date": "2026-12-03",
           "price": 22536.619
-        },
-        {
-          "date": "2026-12-04",
-          "price": 22343.48
         }
-      ]
+      ],
+      "error": null
     },
     "hyg": {
-      "current": 76.33,
-      "delta_pct": 0.0,
+      "symbol": "HYG",
+      "current": 76.375,
+      "delta_pct": 0.06,
       "history": [
         {
           "date": "2026-11-04",
@@ -1596,17 +1637,19 @@
         {
           "date": "2026-12-03",
           "price": 76.33
+        },
+        {
+          "date": "2026-12-04",
+          "price": 76.375
         }
-      ]
+      ],
+      "error": null
     },
     "vix": {
-      "current": 18.46,
-      "delta_pct": 0.44,
+      "symbol": "^VIX",
+      "current": 20.21,
+      "delta_pct": 9.48,
       "history": [
-        {
-          "date": "2026-11-03",
-          "price": 20.83
-        },
         {
           "date": "2026-11-04",
           "price": 16.61
@@ -1694,12 +1737,18 @@
         {
           "date": "2026-12-03",
           "price": 18.46
+        },
+        {
+          "date": "2026-12-04",
+          "price": 20.21
         }
-      ]
+      ],
+      "error": null
     },
     "dxy": {
-      "current": 30.04,
-      "delta_pct": 0.27,
+      "symbol": "UUP",
+      "current": 29.975,
+      "delta_pct": -0.22,
       "history": [
         {
           "date": "2026-11-04",
@@ -1784,12 +1833,18 @@
         {
           "date": "2026-12-03",
           "price": 30.04
+        },
+        {
+          "date": "2026-12-04",
+          "price": 29.975
         }
-      ]
+      ],
+      "error": null
     },
     "tips": {
-      "current": 103.9,
-      "delta_pct": -0.15,
+      "symbol": "TIP",
+      "current": 104.28,
+      "delta_pct": 0.37,
       "history": [
         {
           "date": "2026-11-04",
@@ -1874,12 +1929,18 @@
         {
           "date": "2026-12-03",
           "price": 103.9
+        },
+        {
+          "date": "2026-12-04",
+          "price": 104.28
         }
-      ]
+      ],
+      "error": null
     },
     "fxi": {
-      "current": 31.23,
-      "delta_pct": -1.67,
+      "symbol": "FXI",
+      "current": 31.16,
+      "delta_pct": -0.22,
       "history": [
         {
           "date": "2026-11-04",
@@ -1964,12 +2025,18 @@
         {
           "date": "2026-12-03",
           "price": 31.23
+        },
+        {
+          "date": "2026-12-04",
+          "price": 31.16
         }
-      ]
+      ],
+      "error": null
     },
     "ewg": {
-      "current": 40.55,
-      "delta_pct": 0.02,
+      "symbol": "EWG",
+      "current": 40.735,
+      "delta_pct": 0.46,
       "history": [
         {
           "date": "2026-11-04",
@@ -2054,12 +2121,18 @@
         {
           "date": "2026-12-03",
           "price": 40.55
+        },
+        {
+          "date": "2026-12-04",
+          "price": 40.735
         }
-      ]
+      ],
+      "error": null
     },
     "soxx": {
-      "current": 147.3,
-      "delta_pct": 4.35,
+      "symbol": "SOXX",
+      "current": 139.05,
+      "delta_pct": -5.6,
       "history": [
         {
           "date": "2026-11-04",
@@ -2144,12 +2217,18 @@
         {
           "date": "2026-12-03",
           "price": 147.3
+        },
+        {
+          "date": "2026-12-04",
+          "price": 139.05
         }
-      ]
+      ],
+      "error": null
     },
     "dbb": {
-      "current": 22.77,
-      "delta_pct": -0.04,
+      "symbol": "DBB",
+      "current": 22.735,
+      "delta_pct": -0.15,
       "history": [
         {
           "date": "2026-11-04",
@@ -2234,12 +2313,18 @@
         {
           "date": "2026-12-03",
           "price": 22.77
+        },
+        {
+          "date": "2026-12-04",
+          "price": 22.735
         }
-      ]
+      ],
+      "error": null
     },
     "cu_au": {
-      "current": 1.508,
-      "delta_pct": 1.21,
+      "symbol": "HG=F/GC=F",
+      "current": 1.493,
+      "delta_pct": 0.2,
       "history": [
         {
           "date": "2026-11-04",
@@ -2327,9 +2412,10 @@
         },
         {
           "date": "2026-12-04",
-          "price": 1.508
+          "price": 1.493
         }
-      ]
+      ],
+      "error": null
     }
   }
 }
