@@ -1,4 +1,5 @@
 import json
+import math
 import yfinance as yf
 from datetime import datetime, timezone
 
@@ -36,6 +37,15 @@ TICKERS = {
     "dbb": "DBB"              # Invesco DB Base Metals Fund
 }
 
+def make_error_entry(symbol, reason):
+    return {
+        "symbol": symbol,
+        "current": None,
+        "delta_pct": None,
+        "history": [],
+        "error": reason
+    }
+
 def fetch_macro_series():
     output = {
         "last_updated": datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC"),
@@ -46,12 +56,19 @@ def fetch_macro_series():
         try:
             ticker = yf.Ticker(sym)
             hist = ticker.history(period="1mo")
-            if hist.empty:
+            if hist is None or hist.empty:
+                output["series"][key] = make_error_entry(sym, f"No history returned by Yahoo ({sym})")
+                print(f"Warning: empty history for {key} ({sym})")
                 continue
 
             prices = []
             for date, row in hist.iterrows():
-                val = float(row["Close"])
+                raw_close = row.get("Close")
+                if raw_close is None:
+                    continue
+                val = float(raw_close)
+                if math.isnan(val) or math.isinf(val) or val <= 0:
+                    continue
                 if sym == "^TNX" and val > 20:
                     val = val / 10.0
                 prices.append({
@@ -59,23 +76,34 @@ def fetch_macro_series():
                     "price": round(val, 3)
                 })
 
-            if prices:
-                current = prices[-1]["price"]
-                prev = prices[-2]["price"] if len(prices) > 1 else current
-                delta_pct = round(((current - prev) / prev) * 100, 2)
+            if not prices:
+                output["series"][key] = make_error_entry(sym, f"All close prices were NaN/empty ({sym})")
+                print(f"Warning: all close prices NaN for {key} ({sym})")
+                continue
 
-                output["series"][key] = {
-                    "current": current,
-                    "delta_pct": delta_pct,
-                    "history": prices
-                }
+            current = prices[-1]["price"]
+            prev = prices[-2]["price"] if len(prices) > 1 else current
+            delta_pct = round(((current - prev) / prev) * 100, 2) if prev != 0 else 0.0
+
+            output["series"][key] = {
+                "symbol": sym,
+                "current": current,
+                "delta_pct": delta_pct,
+                "history": prices,
+                "error": None
+            }
         except Exception as e:
-            print(f"Error fetching {key} ({sym}): {e}")
+            err_msg = f"{type(e).__name__}: {str(e)}"
+            output["series"][key] = make_error_entry(sym, err_msg)
+            print(f"Error fetching {key} ({sym}): {err_msg}")
 
     # Calculate Copper-to-Gold Ratio (Growth vs. Fear)
-    if "copper" in output["series"] and "gold" in output["series"]:
-        c_hist = {p["date"]: p["price"] for p in output["series"]["copper"]["history"]}
-        g_hist = {p["date"]: p["price"] for p in output["series"]["gold"]["history"]}
+    copper_data = output["series"].get("copper", {})
+    gold_data = output["series"].get("gold", {})
+
+    if not copper_data.get("error") and not gold_data.get("error") and copper_data.get("history") and gold_data.get("history"):
+        c_hist = {p["date"]: p["price"] for p in copper_data["history"]}
+        g_hist = {p["date"]: p["price"] for p in gold_data["history"]}
         common_dates = sorted(set(c_hist.keys()) & set(g_hist.keys()))
 
         ratio_prices = []
@@ -90,17 +118,29 @@ def fetch_macro_series():
         if ratio_prices:
             curr_r = ratio_prices[-1]["price"]
             prev_r = ratio_prices[-2]["price"] if len(ratio_prices) > 1 else curr_r
-            delta_r = round(((curr_r - prev_r) / prev_r) * 100, 2)
+            delta_r = round(((curr_r - prev_r) / prev_r) * 100, 2) if prev_r != 0 else 0.0
             output["series"]["cu_au"] = {
+                "symbol": "HG=F/GC=F",
                 "current": curr_r,
                 "delta_pct": delta_r,
-                "history": ratio_prices
+                "history": ratio_prices,
+                "error": None
             }
+        else:
+            output["series"]["cu_au"] = make_error_entry("HG=F/GC=F", "No overlapping dates between Copper and Gold")
+    else:
+        missing = []
+        if copper_data.get("error"):
+            missing.append("Copper")
+        if gold_data.get("error"):
+            missing.append("Gold")
+        reason = f"Blocked by upstream feed error ({', '.join(missing)})" if missing else "Insufficient Copper/Gold history"
+        output["series"]["cu_au"] = make_error_entry("HG=F/GC=F", reason)
 
     return output
 
 if __name__ == "__main__":
     data = fetch_macro_series()
     with open("data.json", "w") as f:
-        json.dump(data, f, indent=2)
-    print("Successfully generated v1.3 data.json")
+        json.dump(data, f, indent=2, allow_nan=False)
+    print("Successfully generated v1.4 data.json")
