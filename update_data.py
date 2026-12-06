@@ -46,10 +46,38 @@ def make_error_entry(symbol, reason):
         "error": reason
     }
 
+def is_valid_num(val):
+    return val is not None and not math.isnan(val) and not math.isinf(val)
+
+def fetch_market_movers():
+    movers = {"gainers": [], "losers": [], "error": None}
+    try:
+        for screen_name, bucket in [("day_gainers", "gainers"), ("day_losers", "losers")]:
+            res = yf.screen(screen_name, count=6)
+            quotes = res.get("quotes", []) if isinstance(res, dict) else []
+            for q in quotes:
+                sym = q.get("symbol")
+                price = q.get("regularMarketPrice")
+                pct = q.get("regularMarketChangePercent")
+                if not sym or not is_valid_num(price) or not is_valid_num(pct):
+                    continue
+                movers[bucket].append({
+                    "symbol": sym,
+                    "name": q.get("shortName") or q.get("longName") or sym,
+                    "exchange": q.get("fullExchangeName") or q.get("exchange") or "",
+                    "price": round(float(price), 2),
+                    "delta_pct": round(float(pct), 2)
+                })
+    except Exception as e:
+        movers["error"] = f"{type(e).__name__}: {str(e)}"
+        print(f"Warning fetching market movers: {movers['error']}")
+    return movers
+
 def fetch_macro_series():
     output = {
         "last_updated": datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC"),
-        "series": {}
+        "series": {},
+        "movers": {"gainers": [], "losers": [], "error": None}
     }
 
     for key, sym in TICKERS.items():
@@ -58,7 +86,6 @@ def fetch_macro_series():
             hist = ticker.history(period="1mo")
             if hist is None or hist.empty:
                 output["series"][key] = make_error_entry(sym, f"No history returned by Yahoo ({sym})")
-                print(f"Warning: empty history for {key} ({sym})")
                 continue
 
             prices = []
@@ -67,7 +94,7 @@ def fetch_macro_series():
                 if raw_close is None:
                     continue
                 val = float(raw_close)
-                if math.isnan(val) or math.isinf(val) or val <= 0:
+                if not is_valid_num(val) or val <= 0:
                     continue
                 if sym == "^TNX" and val > 20:
                     val = val / 10.0
@@ -78,7 +105,6 @@ def fetch_macro_series():
 
             if not prices:
                 output["series"][key] = make_error_entry(sym, f"All close prices were NaN/empty ({sym})")
-                print(f"Warning: all close prices NaN for {key} ({sym})")
                 continue
 
             current = prices[-1]["price"]
@@ -129,13 +155,12 @@ def fetch_macro_series():
         else:
             output["series"]["cu_au"] = make_error_entry("HG=F/GC=F", "No overlapping dates between Copper and Gold")
     else:
-        missing = []
-        if copper_data.get("error"):
-            missing.append("Copper")
-        if gold_data.get("error"):
-            missing.append("Gold")
+        missing = [name for name, d in [("Copper", copper_data), ("Gold", gold_data)] if d.get("error")]
         reason = f"Blocked by upstream feed error ({', '.join(missing)})" if missing else "Insufficient Copper/Gold history"
         output["series"]["cu_au"] = make_error_entry("HG=F/GC=F", reason)
+
+    # Fetch broader 24h market gainers & losers (Tab 5)
+    output["movers"] = fetch_market_movers()
 
     return output
 
@@ -143,4 +168,4 @@ if __name__ == "__main__":
     data = fetch_macro_series()
     with open("data.json", "w") as f:
         json.dump(data, f, indent=2, allow_nan=False)
-    print("Successfully generated v1.4 data.json")
+    print("Successfully generated v1.5 data.json")
