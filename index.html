@@ -44,9 +44,10 @@
     .updated { font-size: 0.72rem; color: var(--text-muted); }
     
     .tabs {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
+      display: flex;
       gap: 4px;
+      overflow-x: auto;
+      scrollbar-width: none;
       background: var(--nav-bg);
       padding: 4px;
       border-radius: 12px;
@@ -54,13 +55,15 @@
       margin-bottom: 12px;
       box-shadow: 0 8px 20px rgba(0, 0, 0, 0.45);
     }
+    .tabs::-webkit-scrollbar { display: none; }
     .tab-btn {
+      flex: 1 0 auto;
       background: transparent;
       border: none;
       color: var(--text-muted);
       font-size: 0.73rem;
       font-weight: 600;
-      padding: 9px 2px;
+      padding: 9px 10px;
       border-radius: 8px;
       cursor: pointer;
       transition: all 0.15s ease;
@@ -82,9 +85,7 @@
       -webkit-overflow-scrolling: touch;
       scrollbar-width: none;
     }
-    .swipe-track::-webkit-scrollbar {
-      display: none;
-    }
+    .swipe-track::-webkit-scrollbar { display: none; }
     .tab-pane {
       width: 100%;
       flex-shrink: 0;
@@ -100,6 +101,119 @@
     }
     @media (min-width: 600px) {
       .grid { grid-template-columns: 1fr 1fr; }
+    }
+
+    /* Pulse Summary Components */
+    .pulse-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .regime-card {
+      background: linear-gradient(135deg, #162238 0%, #111827 100%);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      border-radius: 14px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .regime-badge {
+      display: inline-block;
+      align-self: flex-start;
+      font-size: 0.68rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      padding: 3px 8px;
+      border-radius: 6px;
+      background: rgba(56, 189, 248, 0.15);
+      color: var(--accent);
+    }
+    .regime-badge.bull { background: rgba(16, 185, 129, 0.15); color: var(--green); }
+    .regime-badge.bear { background: rgba(239, 68, 68, 0.15); color: var(--red); }
+    .regime-badge.warn { background: rgba(245, 158, 11, 0.15); color: var(--amber); }
+    .regime-title {
+      font-size: 1.25rem;
+      font-weight: 700;
+      letter-spacing: -0.3px;
+    }
+    .regime-copy {
+      font-size: 0.82rem;
+      color: var(--text);
+      line-height: 1.48;
+    }
+    .section-heading {
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+    .pulse-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .mini-pill {
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 3px 8px;
+      border-radius: 6px;
+      background: var(--nav-bg);
+      border: 1px solid var(--border);
+      color: var(--text);
+    }
+    .mini-pill span.up { color: var(--green); }
+    .mini-pill span.down { color: var(--red); }
+    .outlier-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 12px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      gap: 10px;
+    }
+    .outlier-info {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      min-width: 0;
+    }
+    .outlier-sym {
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+    .outlier-sub {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .outlier-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+    .outlier-price {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--text);
     }
 
     /* 3D Flip Card Container */
@@ -210,28 +324,32 @@
     <header>
       <div>
         <h1>Macro Walk</h1>
-        <div class="subtitle">Physical & Financial Pulse • Tap any tile to flip</div>
+        <div class="subtitle">Physical & Financial Pulse • Swipe or tap any tile</div>
       </div>
       <div id="timestamp" class="updated">Loading...</div>
     </header>
 
     <nav class="tabs" id="tab-nav">
-      <button class="tab-btn active" data-index="0">Physical</button>
-      <button class="tab-btn" data-index="1">Rates & FX</button>
-      <button class="tab-btn" data-index="2">Liquidity</button>
-      <button class="tab-btn" data-index="3">Trade & Struct.</button>
+      <button class="tab-btn active" data-index="0">Pulse</button>
+      <button class="tab-btn" data-index="1">Physical</button>
+      <button class="tab-btn" data-index="2">Rates & FX</button>
+      <button class="tab-btn" data-index="3">Liquidity</button>
+      <button class="tab-btn" data-index="4">Trade & Struct.</button>
+      <button class="tab-btn" data-index="5">24h Movers</button>
     </nav>
   </div>
 
   <main class="swipe-track" id="swipe-track">
+    <section class="tab-pane"><div id="pane-pulse" class="pulse-stack"></div></section>
     <section class="tab-pane"><div class="grid" id="grid-physical"></div></section>
     <section class="tab-pane"><div class="grid" id="grid-rates"></div></section>
     <section class="tab-pane"><div class="grid" id="grid-risk"></div></section>
     <section class="tab-pane"><div class="grid" id="grid-structural"></div></section>
+    <section class="tab-pane"><div id="pane-movers" class="pulse-stack"></div></section>
   </main>
 
   <script>
-    const TAB_KEYS = ["physical", "rates", "risk", "structural"];
+    const CORE_TAB_KEYS = ["physical", "rates", "risk", "structural"];
 
     const TABS = {
       physical: [
@@ -422,6 +540,216 @@
     let cachedPayload = null;
     let activeIndex = 0;
 
+    function getVal(key) {
+      const s = cachedPayload?.series?.[key];
+      if (!s || s.error || typeof s.current !== "number" || Number.isNaN(s.current)) return null;
+      return s;
+    }
+
+    function fmtPill(label, key) {
+      const s = getVal(key);
+      if (!s) return `<span class="mini-pill">${label}: N/A</span>`;
+      const pct = s.delta_pct ?? 0;
+      const cls = pct >= 0 ? "up" : "down";
+      const sign = pct >= 0 ? "+" : "";
+      return `<span class="mini-pill">${label} <span class="${cls}">${sign}${pct.toFixed(2)}%</span></span>`;
+    }
+
+    function renderPulseTab() {
+      const container = document.getElementById("pane-pulse");
+      if (!container || !cachedPayload?.series) return;
+
+      const sp = getVal("sp500")?.delta_pct ?? 0;
+      const cuAu = getVal("cu_au")?.delta_pct ?? 0;
+      const brent = getVal("brent")?.delta_pct ?? 0;
+      const natgas = getVal("natgas")?.delta_pct ?? 0;
+      const gbp = getVal("gbpusd")?.delta_pct ?? 0;
+      const vix = getVal("vix")?.current ?? 16;
+      const hyg = getVal("hyg")?.delta_pct ?? 0;
+      const dxy = getVal("dxy")?.delta_pct ?? 0;
+
+      // Classify macro regime
+      let regimeTag = "Rotational / Mixed";
+      let regimeClass = "";
+      let regimeHeadline = "Cross-Currents Across Growth & Rates";
+      let regimeSummary = "Commodities, yields, and equities are moving selectively without a single dominant macro shock. Watch divergences between physical inputs and credit spreads.";
+
+      if (vix >= 25 || (sp < -0.8 && hyg < -0.3 && cuAu < 0)) {
+        regimeTag = "Risk-Off / Defensive";
+        regimeClass = "bear";
+        regimeHeadline = "Flight to Safety & Volatility Bid";
+        regimeSummary = "Equities and corporate credit are softening while defensive positioning picks up. Financial conditions are tightening across risk assets.";
+      } else if ((brent > 1.5 || natgas > 2.0) && sp < 0 && gbp < 0) {
+        regimeTag = "Inflationary Squeeze";
+        regimeClass = "warn";
+        regimeHeadline = "Energy Input Pressure & Sterling Drag";
+        regimeSummary = "Rising upstream energy costs combined with a softer pound amplify imported UK inflation while pressuring equity margins.";
+      } else if (sp > 0.3 && cuAu > 0 && hyg >= 0 && vix < 20) {
+        regimeTag = "Reflationary Expansion";
+        regimeClass = "bull";
+        regimeHeadline = "Broad Growth & Healthy Risk Appetite";
+        regimeSummary = "Industrial metals are outpacing gold, high-yield credit is steady, and volatility remains contained—confirming genuine economic momentum behind equity gains.";
+      }
+
+      // 1. UK Forecourt & Cost-of-Living Synthesis
+      const energyAvg = (brent + natgas) / 2;
+      let ukTakeaway = "";
+      if (energyAvg > 0.5 && gbp < -0.15) {
+        ukTakeaway = "Double squeeze: energy benchmarks are rising while a weaker pound amplifies USD-denominated import costs for UK fuel and power.";
+      } else if (energyAvg > 0.5 && gbp > 0.15) {
+        ukTakeaway = "Sterling strength is absorbing part of today's global energy rise, softening the pass-through to UK forecourts.";
+      } else if (energyAvg < -0.5 && gbp > 0) {
+        ukTakeaway = "Disinflationary tailwind: falling wholesale energy paired with a firmer pound eases upcoming UK transport and utility pressure.";
+      } else {
+        ukTakeaway = "UK imported energy costs are broadly balanced today, with limited currency amplification on dollar-priced commodities.";
+      }
+
+      // 2. Growth vs Fear Synthesis
+      let growthTakeaway = "";
+      if (sp > 0 && cuAu < -0.3 && hyg < -0.15) {
+        growthTakeaway = "Divergence warning: equities are higher, but falling Copper/Gold and softer high-yield bonds show underlying caution in credit and industry.";
+      } else if (cuAu > 0.2 && hyg >= 0) {
+        growthTakeaway = "Cycle confirmation: industrial copper outperforming gold alongside firm corporate credit backs up risk appetite.";
+      } else {
+        growthTakeaway = "Bond yields and credit spreads are steady, signaling orderly rate expectations without acute default stress.";
+      }
+
+      // 3. Global Liquidity & Dollar Impulse
+      let liqTakeaway = "";
+      if (dxy > 0.3) {
+        liqTakeaway = "A firmer US dollar is tightening global liquidity at the margin, drawing capital toward US safe assets.";
+      } else if (dxy < -0.3) {
+        liqTakeaway = "A softer US dollar is easing global financial conditions, providing breathing room for non-US markets and commodities.";
+      } else {
+        liqTakeaway = "Dollar liquidity and real-rate expectations are stable, keeping global funding channels calm.";
+      }
+
+      // Top 3 Core Watchlist Outliers
+      const allCoreItems = [];
+      CORE_TAB_KEYS.forEach(tk => {
+        (TABS[tk] || []).forEach(item => {
+          const s = getVal(item.key);
+          if (s && typeof s.delta_pct === "number") {
+            allCoreItems.push({ ...item, current: s.current, delta_pct: s.delta_pct });
+          }
+        });
+      });
+      allCoreItems.sort((a, b) => Math.abs(b.delta_pct) - Math.abs(a.delta_pct));
+      const topCore = allCoreItems.slice(0, 4);
+
+      container.innerHTML = `
+        <div class="regime-card">
+          <span class="regime-badge ${regimeClass}">${regimeTag}</span>
+          <div class="regime-title">${regimeHeadline}</div>
+          <p class="regime-copy">${regimeSummary}</p>
+        </div>
+
+        <div class="section-heading">Cross-Asset Connections</div>
+
+        <div class="pulse-card">
+          <div class="card-top"><span class="label">UK Forecourt & Energy Pass-Through</span></div>
+          <div class="pill-row">
+            ${fmtPill("Brent", "brent")}
+            ${fmtPill("NatGas", "natgas")}
+            ${fmtPill("GBP/USD", "gbpusd")}
+          </div>
+          <p class="subtitle">${ukTakeaway}</p>
+        </div>
+
+        <div class="pulse-card">
+          <div class="card-top"><span class="label">Real Growth vs. Credit Stress</span></div>
+          <div class="pill-row">
+            ${fmtPill("Cu/Au", "cu_au")}
+            ${fmtPill("HYG Credit", "hyg")}
+            ${fmtPill("US 10Y", "us10y")}
+          </div>
+          <p class="subtitle">${growthTakeaway}</p>
+        </div>
+
+        <div class="pulse-card">
+          <div class="card-top"><span class="label">Dollar Liquidity & Supply Chain</span></div>
+          <div class="pill-row">
+            ${fmtPill("Dollar (UUP)", "dxy")}
+            ${fmtPill("VIX", "vix")}
+            ${fmtPill("Chips (SOXX)", "soxx")}
+            ${fmtPill("Freight (ZIM)", "zim")}
+          </div>
+          <p class="subtitle">${liqTakeaway}</p>
+        </div>
+
+        <div class="section-heading">Biggest Moves in Your Watchlist (24h)</div>
+        ${topCore.map(m => {
+          const isUp = m.delta_pct >= 0;
+          return `
+            <div class="outlier-row">
+              <div class="outlier-info">
+                <span class="outlier-sym">${m.label}</span>
+                <span class="outlier-sub">${m.note}</span>
+              </div>
+              <div class="outlier-right">
+                <span class="outlier-price">${m.current.toLocaleString()} ${m.unit}</span>
+                <span class="delta ${isUp ? "up" : "down"}">${isUp ? "+" : ""}${m.delta_pct.toFixed(2)}%</span>
+              </div>
+            </div>
+          `;
+        }).join("")}
+      `;
+    }
+
+    function renderMoversTab() {
+      const container = document.getElementById("pane-movers");
+      if (!container) return;
+
+      const movers = cachedPayload?.movers;
+      if (!movers || (movers.error && (!movers.gainers?.length && !movers.losers?.length))) {
+        container.innerHTML = `
+          <div class="pulse-card">
+            <div class="card-top">
+              <span class="label">24h Market Screener</span>
+              <span class="delta err">Unavailable</span>
+            </div>
+            <p class="subtitle">${movers?.error || "Run the updated GitHub Action once to populate broader 24h market gainers and losers."}</p>
+          </div>
+        `;
+        return;
+      }
+
+      const renderList = (list, emptyText) => {
+        if (!list || list.length === 0) {
+          return `<div class="pulse-card"><p class="subtitle">${emptyText}</p></div>`;
+        }
+        return list.map(q => {
+          const isUp = q.delta_pct >= 0;
+          return `
+            <div class="outlier-row">
+              <div class="outlier-info">
+                <span class="outlier-sym">${q.symbol} • ${q.name}</span>
+                <span class="outlier-sub">${q.exchange || "Global Equities"}</span>
+              </div>
+              <div class="outlier-right">
+                <span class="outlier-price">$${q.price.toLocaleString()}</span>
+                <span class="delta ${isUp ? "up" : "down"}">${isUp ? "+" : ""}${q.delta_pct.toFixed(2)}%</span>
+              </div>
+            </div>
+          `;
+        }).join("");
+      };
+
+      container.innerHTML = `
+        <div class="regime-card">
+          <span class="regime-badge">Broader Market Radar</span>
+          <div class="regime-title">24-Hour Significant Movers</div>
+          <p class="regime-copy">Largest percentage gainers and decliners across liquid large- and mid-cap stocks ($2B+ cap) outside your core macro watchlist.</p>
+        </div>
+
+        <div class="section-heading">Top 24h Gainers</div>
+        ${renderList(movers.gainers, "No qualifying gainers returned in the latest session.")}
+
+        <div class="section-heading">Top 24h Decliners</div>
+        ${renderList(movers.losers, "No qualifying decliners returned in the latest session.")}
+      `;
+    }
+
     function drawSparkline(canvas, history) {
       if (!canvas || !history || history.length < 2) return;
       const validPrices = history
@@ -462,7 +790,10 @@
     function renderAllTabs() {
       if (!cachedPayload || !cachedPayload.series) return;
 
-      TAB_KEYS.forEach(tabKey => {
+      renderPulseTab();
+      renderMoversTab();
+
+      CORE_TAB_KEYS.forEach(tabKey => {
         const grid = document.getElementById(`grid-${tabKey}`);
         if (!grid) return;
         grid.innerHTML = "";
@@ -543,14 +874,18 @@
     function setActiveButton(index) {
       if (index === activeIndex) return;
       activeIndex = index;
-      document.querySelectorAll(".tab-btn").forEach((btn, i) => {
+      const buttons = document.querySelectorAll(".tab-btn");
+      buttons.forEach((btn, i) => {
         btn.classList.toggle("active", i === index);
       });
+      if (buttons[index]) {
+        buttons[index].scrollIntoView({ behavior: "smooth", block: "nearest", inline: "center" });
+      }
     }
 
     async function loadMorningData() {
       const ts = document.getElementById("timestamp");
-      const firstGrid = document.getElementById("grid-physical");
+      const pulsePane = document.getElementById("pane-pulse");
 
       try {
         const res = await fetch(`data.json?t=${Date.now()}`);
@@ -563,7 +898,7 @@
       } catch (err) {
         console.error("Macro Walk data load failed:", err);
         ts.innerText = "Syncing live data...";
-        firstGrid.innerHTML = `<div class="card-face"><div class="label">Status</div><div class="value">Fetching morning data...</div><div class="subtitle">Error: ${err.message}. Run the GitHub Action once to populate tickers.</div></div>`;
+        pulsePane.innerHTML = `<div class="card-face"><div class="label">Status</div><div class="value">Fetching morning data...</div><div class="subtitle">Error: ${err.message}. Run the GitHub Action once to populate tickers.</div></div>`;
       }
     }
 
