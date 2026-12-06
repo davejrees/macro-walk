@@ -1,5 +1,5 @@
 {
-  "last_updated": "2026-12-06 13:48 UTC",
+  "last_updated": "2026-12-06 20:44 UTC",
   "series": {
     "brent": {
       "symbol": "BZ=F",
@@ -539,8 +539,8 @@
     },
     "gbpusd": {
       "symbol": "GBPUSD=X",
-      "current": 1.299,
-      "delta_pct": 0.15,
+      "current": 1.298,
+      "delta_pct": 0.08,
       "history": [
         {
           "date": "2026-11-04",
@@ -636,7 +636,7 @@
         },
         {
           "date": "2026-12-06",
-          "price": 1.299
+          "price": 1.298
         }
       ],
       "error": null
@@ -2337,5 +2337,96 @@
       ],
       "error": null
     }
+  },
+  "movers": {
+    "gainers": [
+      {
+        "symbol": "ATRC",
+        "name": "AtriCure, Inc.",
+        "exchange": "NasdaqGM",
+        "price": 66.02,
+        "delta_pct": 23.89
+      },
+      {
+        "symbol": "S",
+        "name": "SentinelOne, Inc.",
+        "exchange": "NYSE",
+        "price": 31.89,
+        "delta_pct": 19.98
+      },
+      {
+        "symbol": "DOCU",
+        "name": "DocuSign, Inc.",
+        "exchange": "NasdaqGS",
+        "price": 88.28,
+        "delta_pct": 15.07
+      },
+      {
+        "symbol": "VSXY",
+        "name": "Victorias Secret & Co.",
+        "exchange": "NYSE",
+        "price": 75.92,
+        "delta_pct": 9.62
+      },
+      {
+        "symbol": "FTNT",
+        "name": "Fortinet, Inc.",
+        "exchange": "NasdaqGS",
+        "price": 178.25,
+        "delta_pct": 8.31
+      },
+      {
+        "symbol": "TTAN",
+        "name": "ServiceTitan, Inc.",
+        "exchange": "NasdaqGS",
+        "price": 77.08,
+        "delta_pct": 8.08
+      }
+    ],
+    "losers": [
+      {
+        "symbol": "FRHC",
+        "name": "Freedom Holding Corp.",
+        "exchange": "NasdaqCM",
+        "price": 131.01,
+        "delta_pct": -25.4
+      },
+      {
+        "symbol": "CBRS",
+        "name": "Cerebras Systems Inc.",
+        "exchange": "NasdaqGS",
+        "price": 105.36,
+        "delta_pct": -17.71
+      },
+      {
+        "symbol": "WULF",
+        "name": "TeraWulf Inc.",
+        "exchange": "NasdaqCM",
+        "price": 11.03,
+        "delta_pct": -14.5
+      },
+      {
+        "symbol": "OKLO",
+        "name": "Oklo Inc.",
+        "exchange": "NYSE",
+        "price": 19.76,
+        "delta_pct": -13.03
+      },
+      {
+        "symbol": "CRWV",
+        "name": "CoreWeave, Inc.",
+        "exchange": "NasdaqGS",
+        "price": 47.94,
+        "delta_pct": -12.23
+      },
+      {
+        "symbol": "GLXY",
+        "name": "Galaxy Digital Inc.",
+        "exchange": "NasdaqGS",
+        "price": 10.36,
+        "delta_pct": -12.05
+      }
+    ],
+    "error": null
   }
 }
