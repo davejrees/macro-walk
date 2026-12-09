@@ -1,10 +1,10 @@
 {
-  "last_updated": "2026-12-08 15:46 UTC",
+  "last_updated": "2026-12-09 18:12 UTC",
   "series": {
     "brent": {
       "symbol": "BZ=F",
-      "current": 89.96,
-      "delta_pct": 0.08,
+      "current": 87.89,
+      "delta_pct": -3.15,
       "history": [
         {
           "date": "2026-11-09",
@@ -88,15 +88,19 @@
         },
         {
           "date": "2026-12-08",
-          "price": 89.96
+          "price": 90.75
+        },
+        {
+          "date": "2026-12-09",
+          "price": 87.89
         }
       ],
       "error": null
     },
     "natgas": {
       "symbol": "NG=F",
-      "current": 3.607,
-      "delta_pct": 3.74,
+      "current": 3.678,
+      "delta_pct": 1.97,
       "history": [
         {
           "date": "2026-11-09",
@@ -181,14 +185,18 @@
         {
           "date": "2026-12-08",
           "price": 3.607
+        },
+        {
+          "date": "2026-12-09",
+          "price": 3.678
         }
       ],
       "error": null
     },
     "zim": {
       "symbol": "ZIM",
-      "current": 32.225,
-      "delta_pct": 1.37,
+      "current": 32.79,
+      "delta_pct": 0.8,
       "history": [
         {
           "date": "2026-11-09",
@@ -272,15 +280,19 @@
         },
         {
           "date": "2026-12-08",
-          "price": 32.225
+          "price": 32.53
+        },
+        {
+          "date": "2026-12-09",
+          "price": 32.79
         }
       ],
       "error": null
     },
     "bdry": {
       "symbol": "BDRY",
-      "current": 14.08,
-      "delta_pct": 0.72,
+      "current": 13.97,
+      "delta_pct": -4.97,
       "history": [
         {
           "date": "2026-11-09",
@@ -364,15 +376,19 @@
         },
         {
           "date": "2026-12-08",
-          "price": 14.08
+          "price": 14.7
+        },
+        {
+          "date": "2026-12-09",
+          "price": 13.97
         }
       ],
       "error": null
     },
     "copper": {
       "symbol": "HG=F",
-      "current": 5.569,
-      "delta_pct": 1.83,
+      "current": 5.656,
+      "delta_pct": 2.78,
       "history": [
         {
           "date": "2026-11-09",
@@ -456,15 +472,19 @@
         },
         {
           "date": "2026-12-08",
-          "price": 5.569
+          "price": 5.503
+        },
+        {
+          "date": "2026-12-09",
+          "price": 5.656
         }
       ],
       "error": null
     },
     "wheat": {
       "symbol": "ZW=F",
-      "current": 575.5,
-      "delta_pct": 4.12,
+      "current": 570.5,
+      "delta_pct": 3.12,
       "history": [
         {
           "date": "2026-11-09",
@@ -548,15 +568,19 @@
         },
         {
           "date": "2026-12-08",
-          "price": 575.5
+          "price": 553.25
+        },
+        {
+          "date": "2026-12-09",
+          "price": 570.5
         }
       ],
       "error": null
     },
     "gbpusd": {
       "symbol": "GBPUSD=X",
-      "current": 1.3,
-      "delta_pct": 0.08,
+      "current": 1.304,
+      "delta_pct": 0.31,
       "history": [
         {
           "date": "2026-11-09",
@@ -645,14 +669,18 @@
         {
           "date": "2026-12-08",
           "price": 1.3
+        },
+        {
+          "date": "2026-12-09",
+          "price": 1.304
         }
       ],
       "error": null
     },
     "uk10y": {
       "symbol": "IGLT.L",
-      "current": 9.545,
-      "delta_pct": 0.05,
+      "current": 9.56,
+      "delta_pct": 0.0,
       "history": [
         {
           "date": "2026-11-09",
@@ -740,15 +768,19 @@
         },
         {
           "date": "2026-12-08",
-          "price": 9.545
+          "price": 9.56
+        },
+        {
+          "date": "2026-12-09",
+          "price": 9.56
         }
       ],
       "error": null
     },
     "us10y": {
       "symbol": "^TNX",
-      "current": 5.002,
-      "delta_pct": -0.04,
+      "current": 4.963,
+      "delta_pct": -0.82,
       "history": [
         {
           "date": "2026-11-09",
@@ -832,15 +864,19 @@
         },
         {
           "date": "2026-12-08",
-          "price": 5.002
+          "price": 5.004
+        },
+        {
+          "date": "2026-12-09",
+          "price": 4.963
         }
       ],
       "error": null
     },
     "gold": {
       "symbol": "GC=F",
-      "current": 3794.3,
-      "delta_pct": 0.25,
+      "current": 3806.3,
+      "delta_pct": 0.24,
       "history": [
         {
           "date": "2026-11-09",
@@ -924,15 +960,19 @@
         },
         {
           "date": "2026-12-08",
-          "price": 3794.3
+          "price": 3797.1
+        },
+        {
+          "date": "2026-12-09",
+          "price": 3806.3
         }
       ],
       "error": null
     },
     "sp500": {
       "symbol": "^GSPC",
-      "current": 7216.96,
-      "delta_pct": -0.08,
+      "current": 7239.15,
+      "delta_pct": -0.25,
       "history": [
         {
           "date": "2026-11-09",
@@ -1016,15 +1056,19 @@
         },
         {
           "date": "2026-12-08",
-          "price": 7216.96
+          "price": 7257.08
+        },
+        {
+          "date": "2026-12-09",
+          "price": 7239.15
         }
       ],
       "error": null
     },
     "ndx": {
       "symbol": "^NDX",
-      "current": 26514.695,
-      "delta_pct": 0.23,
+      "current": 26731.189,
+      "delta_pct": 0.15,
       "history": [
         {
           "date": "2026-11-09",
@@ -1108,15 +1152,19 @@
         },
         {
           "date": "2026-12-08",
-          "price": 26514.695
+          "price": 26691.381
+        },
+        {
+          "date": "2026-12-09",
+          "price": 26731.189
         }
       ],
       "error": null
     },
     "ftse": {
       "symbol": "^FTSE",
-      "current": 10967.35,
-      "delta_pct": -0.09,
+      "current": 10978.17,
+      "delta_pct": 0.24,
       "history": [
         {
           "date": "2026-11-09",
@@ -1204,15 +1252,19 @@
         },
         {
           "date": "2026-12-08",
-          "price": 10967.35
+          "price": 10951.7
+        },
+        {
+          "date": "2026-12-09",
+          "price": 10978.17
         }
       ],
       "error": null
     },
     "stoxx": {
       "symbol": "^STOXX50E",
-      "current": 6199.11,
-      "delta_pct": 0.17,
+      "current": 6210.3,
+      "delta_pct": 0.59,
       "history": [
         {
           "date": "2026-11-09",
@@ -1300,15 +1352,19 @@
         },
         {
           "date": "2026-12-08",
-          "price": 6199.11
+          "price": 6173.87
+        },
+        {
+          "date": "2026-12-09",
+          "price": 6210.3
         }
       ],
       "error": null
     },
     "nikkei": {
       "symbol": "^N225",
-      "current": 59623.359,
-      "delta_pct": -0.54,
+      "current": 60012.328,
+      "delta_pct": 0.65,
       "history": [
         {
           "date": "2026-11-09",
@@ -1389,6 +1445,10 @@
         {
           "date": "2026-12-07",
           "price": 59623.359
+        },
+        {
+          "date": "2026-12-08",
+          "price": 60012.328
         }
       ],
       "error": null
@@ -1491,8 +1551,8 @@
     },
     "hyg": {
       "symbol": "HYG",
-      "current": 76.155,
-      "delta_pct": -0.01,
+      "current": 76.315,
+      "delta_pct": 0.14,
       "history": [
         {
           "date": "2026-11-09",
@@ -1576,15 +1636,19 @@
         },
         {
           "date": "2026-12-08",
-          "price": 76.155
+          "price": 76.21
+        },
+        {
+          "date": "2026-12-09",
+          "price": 76.315
         }
       ],
       "error": null
     },
     "vix": {
       "symbol": "^VIX",
-      "current": 22.45,
-      "delta_pct": -3.48,
+      "current": 21.55,
+      "delta_pct": -1.28,
       "history": [
         {
           "date": "2026-11-09",
@@ -1672,15 +1736,19 @@
         },
         {
           "date": "2026-12-08",
-          "price": 22.45
+          "price": 21.83
+        },
+        {
+          "date": "2026-12-09",
+          "price": 21.55
         }
       ],
       "error": null
     },
     "dxy": {
       "symbol": "UUP",
-      "current": 29.981,
-      "delta_pct": 0.17,
+      "current": 29.955,
+      "delta_pct": 0.02,
       "history": [
         {
           "date": "2026-11-09",
@@ -1764,15 +1832,19 @@
         },
         {
           "date": "2026-12-08",
-          "price": 29.981
+          "price": 29.95
+        },
+        {
+          "date": "2026-12-09",
+          "price": 29.955
         }
       ],
       "error": null
     },
     "tips": {
       "symbol": "TIP",
-      "current": 104.435,
-      "delta_pct": 0.07,
+      "current": 104.74,
+      "delta_pct": 0.38,
       "history": [
         {
           "date": "2026-11-09",
@@ -1856,15 +1928,19 @@
         },
         {
           "date": "2026-12-08",
-          "price": 104.435
+          "price": 104.34
+        },
+        {
+          "date": "2026-12-09",
+          "price": 104.74
         }
       ],
       "error": null
     },
     "fxi": {
       "symbol": "FXI",
-      "current": 31.2,
-      "delta_pct": -0.38,
+      "current": 31.24,
+      "delta_pct": -0.41,
       "history": [
         {
           "date": "2026-11-09",
@@ -1948,15 +2024,19 @@
         },
         {
           "date": "2026-12-08",
-          "price": 31.2
+          "price": 31.37
+        },
+        {
+          "date": "2026-12-09",
+          "price": 31.24
         }
       ],
       "error": null
     },
     "ewg": {
       "symbol": "EWG",
-      "current": 40.58,
-      "delta_pct": -0.64,
+      "current": 40.975,
+      "delta_pct": 0.26,
       "history": [
         {
           "date": "2026-11-09",
@@ -2040,15 +2120,19 @@
         },
         {
           "date": "2026-12-08",
-          "price": 40.58
+          "price": 40.87
+        },
+        {
+          "date": "2026-12-09",
+          "price": 40.975
         }
       ],
       "error": null
     },
     "soxx": {
       "symbol": "SOXX",
-      "current": 130.8,
-      "delta_pct": -0.8,
+      "current": 133.6,
+      "delta_pct": 2.02,
       "history": [
         {
           "date": "2026-11-09",
@@ -2132,15 +2216,19 @@
         },
         {
           "date": "2026-12-08",
-          "price": 130.8
+          "price": 130.95
+        },
+        {
+          "date": "2026-12-09",
+          "price": 133.6
         }
       ],
       "error": null
     },
     "dbb": {
       "symbol": "DBB",
-      "current": 22.33,
-      "delta_pct": 0.09,
+      "current": 22.595,
+      "delta_pct": 1.05,
       "history": [
         {
           "date": "2026-11-09",
@@ -2224,15 +2312,19 @@
         },
         {
           "date": "2026-12-08",
-          "price": 22.33
+          "price": 22.36
+        },
+        {
+          "date": "2026-12-09",
+          "price": 22.595
         }
       ],
       "error": null
     },
     "cu_au": {
       "symbol": "HG=F/GC=F",
-      "current": 1.468,
-      "delta_pct": 1.59,
+      "current": 1.486,
+      "delta_pct": 2.55,
       "history": [
         {
           "date": "2026-11-09",
@@ -2316,7 +2408,11 @@
         },
         {
           "date": "2026-12-08",
-          "price": 1.468
+          "price": 1.449
+        },
+        {
+          "date": "2026-12-09",
+          "price": 1.486
         }
       ],
       "error": null
@@ -2325,90 +2421,90 @@
   "movers": {
     "gainers": [
       {
-        "symbol": "FRHC",
-        "name": "Freedom Holding Corp.",
+        "symbol": "MBX",
+        "name": "MBX Biosciences, Inc.",
+        "exchange": "NasdaqGS",
+        "price": 74.5,
+        "delta_pct": 52.13
+      },
+      {
+        "symbol": "CHWY",
+        "name": "Chewy, Inc.",
+        "exchange": "NYSE",
+        "price": 26.77,
+        "delta_pct": 30.12
+      },
+      {
+        "symbol": "AVAV",
+        "name": "AeroVironment, Inc.",
+        "exchange": "NasdaqGS",
+        "price": 135.9,
+        "delta_pct": 29.87
+      },
+      {
+        "symbol": "MOD",
+        "name": "Modexus Solutions, Inc.",
+        "exchange": "NYSE",
+        "price": 252.0,
+        "delta_pct": 23.19
+      },
+      {
+        "symbol": "NAVN",
+        "name": "Navan, Inc.",
+        "exchange": "NasdaqGS",
+        "price": 34.2,
+        "delta_pct": 18.97
+      },
+      {
+        "symbol": "DNTH",
+        "name": "Dianthus Therapeutics, Inc.",
         "exchange": "NasdaqCM",
-        "price": 165.0,
-        "delta_pct": 15.37
-      },
-      {
-        "symbol": "MANU",
-        "name": "Manchester",
-        "exchange": "NYSE",
-        "price": 24.41,
-        "delta_pct": 14.6
-      },
-      {
-        "symbol": "SAIL",
-        "name": "SailPoint, Inc.",
-        "exchange": "NasdaqGS",
-        "price": 26.41,
-        "delta_pct": 12.05
-      },
-      {
-        "symbol": "CHTR",
-        "name": "Charter Communications, Inc.",
-        "exchange": "NasdaqGS",
-        "price": 177.05,
-        "delta_pct": 10.64
-      },
-      {
-        "symbol": "UNFI",
-        "name": "United Natural Foods, Inc.",
-        "exchange": "NYSE",
-        "price": 53.84,
-        "delta_pct": 10.67
-      },
-      {
-        "symbol": "OKTA",
-        "name": "Okta, Inc.",
-        "exchange": "NasdaqGS",
-        "price": 230.69,
-        "delta_pct": 10.53
+        "price": 94.17,
+        "delta_pct": 16.13
       }
     ],
     "losers": [
       {
-        "symbol": "COGT",
-        "name": "Cogent Biosciences, Inc.",
-        "exchange": "NasdaqGS",
-        "price": 26.18,
-        "delta_pct": -31.95
-      },
-      {
-        "symbol": "CYTK",
-        "name": "Cytokinetics, Incorporated",
-        "exchange": "NasdaqGS",
-        "price": 53.59,
-        "delta_pct": -11.02
-      },
-      {
-        "symbol": "SMMT",
-        "name": "Summit Therapeutics Inc.",
+        "symbol": "CAMT",
+        "name": "Camtek Ltd.",
         "exchange": "NasdaqGM",
-        "price": 25.85,
-        "delta_pct": -9.27
+        "price": 85.33,
+        "delta_pct": -11.09
       },
       {
-        "symbol": "ERAS",
-        "name": "Erasca, Inc.",
-        "exchange": "NasdaqGS",
-        "price": 17.26,
-        "delta_pct": -8.14
-      },
-      {
-        "symbol": "LYCA",
-        "name": "Lycia Therapeutics, Inc.",
-        "exchange": "NasdaqGS",
-        "price": 39.07,
-        "delta_pct": -8.26
-      },
-      {
-        "symbol": "THO",
-        "name": "Thor Industries, Inc.",
+        "symbol": "ORA",
+        "name": "Ormat Technologies, Inc.",
         "exchange": "NYSE",
-        "price": 68.37,
-        "delta_pct": -6.78
+        "price": 80.82,
+        "delta_pct": -10.81
+      },
+      {
+        "symbol": "WLY",
+        "name": "John Wiley & Sons, Inc.",
+        "exchange": "NYSE",
+        "price": 49.12,
+        "delta_pct": -7.88
+      },
+      {
+        "symbol": "ATEN",
+        "name": "A10 Networks, Inc.",
+        "exchange": "NYSE",
+        "price": 37.13,
+        "delta_pct": -7.68
+      },
+      {
+        "symbol": "FSLY",
+        "name": "Fastly, Inc.",
+        "exchange": "NasdaqGS",
+        "price": 19.14,
+        "delta_pct": -7.38
+      },
+      {
+        "symbol": "NVMI",
+        "name": "Nova Ltd.",
+        "exchange": "NasdaqGS",
+        "price": 299.78,
+        "delta_pct": -7.22
       }
     ],
     "error": null
