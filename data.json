@@ -1,15 +1,11 @@
 {
-  "last_updated": "2026-12-12 19:56 UTC",
+  "last_updated": "2026-12-13 19:21 UTC",
   "series": {
     "brent": {
       "symbol": "BZ=F",
-      "current": 84.77,
-      "delta_pct": -6.0,
+      "current": 83.04,
+      "delta_pct": -7.92,
       "history": [
-        {
-          "date": "2026-11-12",
-          "price": 95.82
-        },
         {
           "date": "2026-11-13",
           "price": 95.84
@@ -88,7 +84,7 @@
         },
         {
           "date": "2026-12-11",
-          "price": 84.77
+          "price": 83.04
         }
       ],
       "error": null
@@ -98,10 +94,6 @@
       "current": 3.971,
       "delta_pct": -0.08,
       "history": [
-        {
-          "date": "2026-11-12",
-          "price": 3.34
-        },
         {
           "date": "2026-11-13",
           "price": 3.23
@@ -371,13 +363,9 @@
     },
     "copper": {
       "symbol": "HG=F",
-      "current": 5.389,
-      "delta_pct": -1.57,
+      "current": 5.464,
+      "delta_pct": -0.2,
       "history": [
-        {
-          "date": "2026-11-12",
-          "price": 6.182
-        },
         {
           "date": "2026-11-13",
           "price": 6.08
@@ -456,20 +444,16 @@
         },
         {
           "date": "2026-12-11",
-          "price": 5.389
+          "price": 5.464
         }
       ],
       "error": null
     },
     "wheat": {
       "symbol": "ZW=F",
-      "current": 534.75,
-      "delta_pct": -1.16,
+      "current": 560.25,
+      "delta_pct": 3.56,
       "history": [
-        {
-          "date": "2026-11-12",
-          "price": 584.25
-        },
         {
           "date": "2026-11-13",
           "price": 593.25
@@ -548,7 +532,7 @@
         },
         {
           "date": "2026-12-11",
-          "price": 534.75
+          "price": 560.25
         }
       ],
       "error": null
@@ -858,10 +842,6 @@
       "current": 3743.7,
       "delta_pct": -0.06,
       "history": [
-        {
-          "date": "2026-11-12",
-          "price": 3885.3
-        },
         {
           "date": "2026-11-13",
           "price": 3886.3
@@ -2271,13 +2251,9 @@
     },
     "cu_au": {
       "symbol": "HG=F/GC=F",
-      "current": 1.439,
-      "delta_pct": -1.57,
+      "current": 1.46,
+      "delta_pct": -0.14,
       "history": [
-        {
-          "date": "2026-11-12",
-          "price": 1.591
-        },
         {
           "date": "2026-11-13",
           "price": 1.564
@@ -2356,7 +2332,7 @@
         },
         {
           "date": "2026-12-11",
-          "price": 1.439
+          "price": 1.46
         }
       ],
       "error": null
