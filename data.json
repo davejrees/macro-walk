@@ -1,15 +1,11 @@
 {
-  "last_updated": "2026-12-19 10:14 UTC",
+  "last_updated": "2026-12-20 10:18 UTC",
   "series": {
     "brent": {
       "symbol": "BZ=F",
-      "current": 90.02,
-      "delta_pct": 0.4,
+      "current": 87.8,
+      "delta_pct": -2.07,
       "history": [
-        {
-          "date": "2026-11-19",
-          "price": 91.98
-        },
         {
           "date": "2026-11-20",
           "price": 92.57
@@ -88,7 +84,7 @@
         },
         {
           "date": "2026-12-18",
-          "price": 90.02
+          "price": 87.8
         }
       ],
       "error": null
@@ -98,10 +94,6 @@
       "current": 3.571,
       "delta_pct": -1.0,
       "history": [
-        {
-          "date": "2026-11-19",
-          "price": 3.268
-        },
         {
           "date": "2026-11-20",
           "price": 3.411
@@ -371,13 +363,9 @@
     },
     "copper": {
       "symbol": "HG=F",
-      "current": 5.383,
-      "delta_pct": -0.52,
+      "current": 5.45,
+      "delta_pct": 0.72,
       "history": [
-        {
-          "date": "2026-11-19",
-          "price": 5.625
-        },
         {
           "date": "2026-11-20",
           "price": 5.477
@@ -456,7 +444,7 @@
         },
         {
           "date": "2026-12-18",
-          "price": 5.383
+          "price": 5.45
         }
       ],
       "error": null
@@ -466,10 +454,6 @@
       "current": 550.5,
       "delta_pct": -0.36,
       "history": [
-        {
-          "date": "2026-11-19",
-          "price": 578.25
-        },
         {
           "date": "2026-11-20",
           "price": 574.25
@@ -854,10 +838,6 @@
       "current": 3677.9,
       "delta_pct": -1.52,
       "history": [
-        {
-          "date": "2026-11-19",
-          "price": 3685.5
-        },
         {
           "date": "2026-11-20",
           "price": 3515.4
@@ -2267,13 +2247,9 @@
     },
     "cu_au": {
       "symbol": "HG=F/GC=F",
-      "current": 1.464,
-      "delta_pct": 1.04,
+      "current": 1.482,
+      "delta_pct": 2.28,
       "history": [
-        {
-          "date": "2026-11-19",
-          "price": 1.526
-        },
         {
           "date": "2026-11-20",
           "price": 1.558
@@ -2352,7 +2328,7 @@
         },
         {
           "date": "2026-12-18",
-          "price": 1.464
+          "price": 1.482
         }
       ],
       "error": null
