@@ -1,5 +1,5 @@
 {
-  "last_updated": "2026-12-25 11:42 UTC",
+  "last_updated": "2026-12-26 11:11 UTC",
   "series": {
     "brent": {
       "symbol": "BZ=F",
@@ -555,8 +555,8 @@
     },
     "gbpusd": {
       "symbol": "GBPUSD=X",
-      "current": 1.279,
-      "delta_pct": 0.31,
+      "current": 1.275,
+      "delta_pct": -0.39,
       "history": [
         {
           "date": "2026-11-25",
@@ -645,10 +645,6 @@
         {
           "date": "2026-12-24",
           "price": 1.275
-        },
-        {
-          "date": "2026-12-25",
-          "price": 1.279
         }
       ],
       "error": null
