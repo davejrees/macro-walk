@@ -1,15 +1,11 @@
 {
-  "last_updated": "2026-12-26 11:11 UTC",
+  "last_updated": "2026-12-27 11:20 UTC",
   "series": {
     "brent": {
       "symbol": "BZ=F",
-      "current": 90.8,
-      "delta_pct": 0.17,
+      "current": 87.94,
+      "delta_pct": -2.99,
       "history": [
-        {
-          "date": "2026-11-25",
-          "price": 94.61
-        },
         {
           "date": "2026-11-27",
           "price": 95.44
@@ -88,20 +84,16 @@
         },
         {
           "date": "2026-12-24",
-          "price": 90.8
+          "price": 87.94
         }
       ],
       "error": null
     },
     "natgas": {
       "symbol": "NG=F",
-      "current": 3.444,
-      "delta_pct": -2.79,
+      "current": 3.126,
+      "delta_pct": -11.77,
       "history": [
-        {
-          "date": "2026-11-25",
-          "price": 3.269
-        },
         {
           "date": "2026-11-27",
           "price": 3.491
@@ -180,7 +172,7 @@
         },
         {
           "date": "2026-12-24",
-          "price": 3.444
+          "price": 3.126
         }
       ],
       "error": null
@@ -371,13 +363,9 @@
     },
     "copper": {
       "symbol": "HG=F",
-      "current": 5.455,
-      "delta_pct": 0.81,
+      "current": 5.512,
+      "delta_pct": 1.87,
       "history": [
-        {
-          "date": "2026-11-25",
-          "price": 5.332
-        },
         {
           "date": "2026-11-27",
           "price": 5.517
@@ -456,20 +444,16 @@
         },
         {
           "date": "2026-12-24",
-          "price": 5.455
+          "price": 5.512
         }
       ],
       "error": null
     },
     "wheat": {
       "symbol": "ZW=F",
-      "current": 550.25,
-      "delta_pct": -0.54,
+      "current": 549.75,
+      "delta_pct": -0.63,
       "history": [
-        {
-          "date": "2026-11-25",
-          "price": 565.5
-        },
         {
           "date": "2026-11-27",
           "price": 566.5
@@ -548,15 +532,15 @@
         },
         {
           "date": "2026-12-24",
-          "price": 550.25
+          "price": 549.75
         }
       ],
       "error": null
     },
     "gbpusd": {
       "symbol": "GBPUSD=X",
-      "current": 1.275,
-      "delta_pct": -0.39,
+      "current": 1.28,
+      "delta_pct": 0.39,
       "history": [
         {
           "date": "2026-11-25",
@@ -645,6 +629,10 @@
         {
           "date": "2026-12-24",
           "price": 1.275
+        },
+        {
+          "date": "2026-12-27",
+          "price": 1.28
         }
       ],
       "error": null
@@ -839,13 +827,9 @@
     },
     "gold": {
       "symbol": "GC=F",
-      "current": 3646.7,
-      "delta_pct": 0.78,
+      "current": 3651.5,
+      "delta_pct": 0.91,
       "history": [
-        {
-          "date": "2026-11-25",
-          "price": 3535.8
-        },
         {
           "date": "2026-11-27",
           "price": 3639.6
@@ -924,7 +908,7 @@
         },
         {
           "date": "2026-12-24",
-          "price": 3646.7
+          "price": 3651.5
         }
       ],
       "error": null
@@ -2259,13 +2243,9 @@
     },
     "cu_au": {
       "symbol": "HG=F/GC=F",
-      "current": 1.496,
-      "delta_pct": 0.07,
+      "current": 1.51,
+      "delta_pct": 1.0,
       "history": [
-        {
-          "date": "2026-11-25",
-          "price": 1.508
-        },
         {
           "date": "2026-11-27",
           "price": 1.516
@@ -2344,7 +2324,7 @@
         },
         {
           "date": "2026-12-24",
-          "price": 1.496
+          "price": 1.51
         }
       ],
       "error": null
